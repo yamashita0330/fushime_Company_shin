@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>お問い合わせ ｜ 株式会社FUSHIME</title>
+<meta name="description" content="株式会社FUSHIMEへのお問い合わせ。事業相談・採用・取材・加盟店応募など、お気軽にご連絡ください。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/corporate.css">
+<style>
+.page-header{padding:200px 22px 120px}
+
+/* ===== カテゴリ別カード ===== */
+.kinds{
+  max-width:var(--max);margin:0 auto;
+  padding:0 22px 160px;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:24px;
+}
+@media(max-width:980px){.kinds{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.kinds{grid-template-columns:1fr}}
+.kind-card{
+  background:var(--bg-soft);
+  padding:40px 32px;border-radius:24px;
+  display:flex;flex-direction:column;gap:12px;
+  transition:transform .4s var(--ease), background .25s var(--ease);
+  cursor:pointer;
+}
+.kind-card:hover{transform:translateY(-4px);background:#f0f0f2}
+.kind-icon{
+  width:36px;height:36px;border-radius:50%;background:var(--ink);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;
+  margin-bottom:8px;
+}
+.kind-card h3{
+  font-size:19px;font-weight:700;letter-spacing:-0.02em;line-height:1.3;
+  color:var(--ink);
+}
+.kind-card p{
+  font-size:14px;font-weight:400;line-height:1.5;color:var(--ink-mute);
+}
+
+/* ===== FORM ===== */
+.form-wrap{
+  background:var(--bg-soft);
+  padding:160px 22px;
+}
+.form-inner{
+  max-width:780px;margin:0 auto;
+  background:#fff;border-radius:32px;
+  padding:80px 64px;
+}
+.form-inner > .eyebrow{margin-bottom:14px}
+.form-inner h2{margin-bottom:24px}
+.form-inner > .lede{margin-bottom:64px}
+
+.field{margin-bottom:32px}
+.field label{
+  display:block;
+  font-size:13px;font-weight:700;color:var(--ink);letter-spacing:-0.01em;
+  margin-bottom:10px;
+}
+.field label .req{color:var(--accent);margin-left:4px;font-weight:700}
+.field input,
+.field select,
+.field textarea{
+  width:100%;
+  padding:16px 20px;
+  background:var(--bg-soft);
+  border-radius:12px;
+  font-family:inherit;font-size:17px;font-weight:400;letter-spacing:-0.015em;
+  color:var(--ink);line-height:1.4;
+  outline:none;
+  transition:box-shadow .25s var(--ease), background .25s var(--ease);
+}
+.field input:focus,
+.field select:focus,
+.field textarea:focus{
+  background:#fff;
+  box-shadow:0 0 0 2px var(--ink);
+}
+.field textarea{resize:vertical;min-height:160px}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media(max-width:560px){
+  .field-row{grid-template-columns:1fr}
+  .form-inner{padding:48px 28px}
+}
+
+.consent{
+  display:flex;align-items:flex-start;gap:12px;
+  font-size:14px;line-height:1.5;color:var(--ink-mute);font-weight:400;
+  margin:32px 0 40px;
+  cursor:pointer;
+}
+.consent input{
+  width:18px;height:18px;margin-top:2px;flex-shrink:0;
+  accent-color:var(--ink);
+  cursor:pointer;
+}
+.consent a{color:var(--ink);font-weight:700}
+
+.submit{
+  width:100%;
+  padding:18px 28px;border-radius:980px;
+  background:var(--ink);color:#fff;
+  font-family:inherit;font-size:16px;font-weight:400;letter-spacing:-0.01em;
+  cursor:pointer;
+  transition:background .25s var(--ease), transform .2s var(--ease);
+}
+.submit:hover{background:var(--accent);transform:translateY(-1px)}
+
+/* ===== 直接連絡 ===== */
+.direct{
+  padding:200px 22px;background:var(--bg-light);text-align:center;
+}
+.direct-inner{max-width:880px;margin:0 auto}
+.direct h2{margin-bottom:24px}
+.direct .lede{margin:0 auto 56px;max-width:32em}
+.direct-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:24px;
+  text-align:left;
+}
+@media(max-width:640px){.direct-grid{grid-template-columns:1fr}}
+.direct-card{
+  background:var(--bg-soft);
+  padding:32px;border-radius:20px;
+}
+.direct-card h4{font-size:13px;font-weight:700;color:var(--ink-mute);letter-spacing:-0.005em;margin-bottom:8px;text-transform:uppercase}
+.direct-card a{
+  font-size:21px;font-weight:700;letter-spacing:-0.02em;color:var(--ink);
+  word-break:break-all;
+}
+.direct-card a:hover{color:var(--accent)}
+
+/* 完了画面 */
+.thanks-banner{
+  display:none;
+  text-align:center;padding:48px 24px;
+  background:linear-gradient(135deg, rgba(255,77,0,.08), rgba(255,77,0,.02));
+  border-radius:24px;
+  margin-bottom:48px;
+}
+.thanks-banner.show{display:block}
+.thanks-banner h3{font-size:24px;font-weight:700;letter-spacing:-0.02em;margin-bottom:8px}
+.thanks-banner p{font-size:15px;color:var(--ink-mute);font-weight:400}
+</style>
+</head>
+<body>
+
+<!-- ============================== NAV ============================== -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="fushime_corporate.html" class="brand">FUSHI<b>ME</b></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="fushime_corporate.html#koifes">事業</a>
+      <a href="fushime_ceo.html">代表</a>
+      <a href="fushime_news.html">お知らせ</a>
+      <a href="fushime_corporate.html#company">会社情報</a>
+      <a href="fushime_corporate.html#recruit">採用</a>
+      <a href="fushime_contact.html" class="nav-cta active">お問い合わせ</a>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="メニュー"><span></span></button>
+  </div>
+</header>
+
+<!-- ============================== PAGE HEADER ============================== -->
+<section class="page-header">
+  <p class="eyebrow reveal">Contact</p>
+  <h1 class="h-1 reveal reveal-d1">お問い合わせ</h1>
+  <p class="lede reveal reveal-d2">
+    事業に関するご相談から、採用・取材・加盟店ご応募まで。<br>
+    お気軽にご連絡ください。
+  </p>
+</section>
+
+<!-- ============================== KIND CARDS ============================== -->
+<section class="kinds">
+  <div class="kind-card reveal" onclick="document.querySelector('select[name=kind]').value='事業相談'; document.querySelector('#formAnchor').scrollIntoView({behavior:'smooth'})">
+    <div class="kind-icon">01</div>
+    <h3>事業のご相談</h3>
+    <p>恋フェス・美容・カルテシステムの導入や、業務提携のご相談。</p>
+  </div>
+  <div class="kind-card reveal reveal-d1" onclick="document.querySelector('select[name=kind]').value='採用'; document.querySelector('#formAnchor').scrollIntoView({behavior:'smooth'})">
+    <div class="kind-icon">02</div>
+    <h3>採用に関するお問い合わせ</h3>
+    <p>美容スタッフ・エンジニア・イベント運営など、全国展開を一緒につくる仲間募集。</p>
+  </div>
+  <div class="kind-card reveal reveal-d2" onclick="document.querySelector('select[name=kind]').value='加盟店'; document.querySelector('#formAnchor').scrollIntoView({behavior:'smooth'})">
+    <div class="kind-icon">03</div>
+    <h3>加盟店のご応募</h3>
+    <p>創業応援加盟店プログラム（8枠限定）への参加ご応募。</p>
+  </div>
+  <div class="kind-card reveal reveal-d3" onclick="document.querySelector('select[name=kind]').value='メディア'; document.querySelector('#formAnchor').scrollIntoView({behavior:'smooth'})">
+    <div class="kind-icon">04</div>
+    <h3>メディア・取材</h3>
+    <p>取材・登壇・寄稿などのご依頼。</p>
+  </div>
+</section>
+
+<!-- ============================== FORM ============================== -->
+<section class="form-wrap" id="formAnchor">
+  <div class="form-inner reveal">
+    <p class="eyebrow">Contact Form</p>
+    <h2 class="h-2">フォームから<br>お問い合わせ</h2>
+    <p class="lede">3営業日以内にご返信いたします。</p>
+
+    <div class="thanks-banner" id="thanks">
+      <h3>送信が完了しました。</h3>
+      <p>3営業日以内に担当者よりご返信いたします。</p>
+    </div>
+
+    <form id="contactForm" onsubmit="event.preventDefault();this.style.display='none';document.getElementById('thanks').classList.add('show');window.scrollTo({top:document.getElementById('formAnchor').offsetTop, behavior:'smooth'});">
+
+      <div class="field">
+        <label>お問い合わせ種別<span class="req">*</span></label>
+        <select name="kind" required>
+          <option value="">選択してください</option>
+          <option value="事業相談">事業のご相談</option>
+          <option value="採用">採用に関するお問い合わせ</option>
+          <option value="加盟店">加盟店のご応募</option>
+          <option value="メディア">メディア・取材のご依頼</option>
+          <option value="その他">その他</option>
+        </select>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label>お名前<span class="req">*</span></label>
+          <input type="text" name="name" placeholder="山田 太郎" required>
+        </div>
+        <div class="field">
+          <label>会社名・組織名</label>
+          <input type="text" name="company" placeholder="株式会社○○">
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label>メールアドレス<span class="req">*</span></label>
+          <input type="email" name="email" placeholder="example@mail.com" required>
+        </div>
+        <div class="field">
+          <label>電話番号</label>
+          <input type="tel" name="tel" placeholder="088-000-0000">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>お問い合わせ内容<span class="req">*</span></label>
+        <textarea name="message" placeholder="ご相談・ご質問内容をお書きください" required></textarea>
+      </div>
+
+      <label class="consent">
+        <input type="checkbox" required>
+        <span><a href="#">プライバシーポリシー</a>に同意のうえ、送信します。</span>
+      </label>
+
+      <button type="submit" class="submit">送信する</button>
+    </form>
+  </div>
+</section>
+
+<!-- ============================== DIRECT CONTACT ============================== -->
+<section class="direct">
+  <div class="direct-inner">
+    <p class="eyebrow reveal">Direct</p>
+    <h2 class="h-2 reveal reveal-d1">フォームを使わずに、<br>直接ご連絡もどうぞ。</h2>
+    <p class="lede reveal reveal-d2">
+      お急ぎの場合や、フォームではお伝えしにくいご相談は<br>
+      下記からご連絡ください。
+    </p>
+    <div class="direct-grid">
+      <div class="direct-card reveal reveal-d1">
+        <h4>Email</h4>
+        <a href="mailto:contact@fushime.co.jp">contact@fushime.co.jp</a>
+      </div>
+      <div class="direct-card reveal reveal-d2">
+        <h4>本社所在地</h4>
+        <a href="#">徳島県徳島市</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== FOOTER ============================== -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="fushime_corporate.html" class="brand">FUSHI<b>ME</b></a>
+      <p>株式会社FUSHIME<br>徳島県徳島市<br>© 2026 FUSHIME, Inc.</p>
+    </div>
+    <div>
+      <h5>事業</h5>
+      <ul>
+        <li><a href="fushime_corporate.html#koifes">恋フェスJAPAN</a></li>
+        <li><a href="fushime_corporate.html#beauty">美意識 ／ challengym</a></li>
+        <li><a href="fushime_corporate.html#data">サロンカルテ</a></li>
+        <li><a href="fushime_corporate.html#data">FUSHIME Beauty</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>会社</h5>
+      <ul>
+        <li><a href="fushime_ceo.html">代表メッセージ</a></li>
+        <li><a href="fushime_news.html">お知らせ</a></li>
+        <li><a href="fushime_corporate.html#company">会社情報</a></li>
+        <li><a href="fushime_corporate.html#recruit">採用</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Contact</h5>
+      <ul>
+        <li><a href="fushime_contact.html">お問い合わせフォーム</a></li>
+        <li><a href="mailto:contact@fushime.co.jp">contact@fushime.co.jp</a></li>
+      </ul>
+      <h5 style="margin-top:28px">Follow</h5>
+      <div class="footer-sns">
+        <a href="https://www.youtube.com/@koiFes_Japan_tokushima" target="_blank" rel="noopener" aria-label="YouTube">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg>
+        </a>
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+        </a>
+        <a href="https://www.tiktok.com/" target="_blank" rel="noopener" aria-label="TikTok">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 3c.3 2.2 1.7 3.8 4 4v3c-1.5 0-2.9-.4-4-1v6.5a5.5 5.5 0 1 1-5.5-5.5v3a2.5 2.5 0 1 0 2.5 2.5V3z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 FUSHIME, Inc. All rights reserved.</span>
+    <span class="footer-legal">
+      <a href="#">プライバシー</a>
+      <a href="#">利用規約</a>
+    </span>
+  </div>
+</footer>
+
+<script src="assets/corporate.js"></script>
+</body>
+</html>

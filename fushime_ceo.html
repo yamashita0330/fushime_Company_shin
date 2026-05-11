@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>代表メッセージ ｜ 株式会社FUSHIME</title>
+<meta name="description" content="株式会社FUSHIME 代表取締役 山下 克斗のメッセージとプロフィール。出会いで人生の節目を創るという挑戦について。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/corporate.css">
+<style>
+/* ===== CEO HERO (大きな写真) ===== */
+.ceo-hero{
+  padding:200px 22px 120px;
+  background:var(--bg-light);
+}
+.ceo-hero-inner{
+  max-width:var(--max);margin:0 auto;
+  display:grid;grid-template-columns:1.1fr 1fr;gap:80px;align-items:center;
+}
+.ceo-hero-text .eyebrow{margin-bottom:18px}
+.ceo-hero-text h1{margin-bottom:32px}
+.ceo-hero-text .lede{margin-bottom:0}
+.ceo-portrait{
+  position:relative;
+  aspect-ratio:4/3;
+  background:#000;
+  border-radius:20px;overflow:hidden;
+  -webkit-box-reflect:below 4px linear-gradient(transparent 70%, rgba(0,0,0,.12));
+}
+.ceo-portrait img{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;
+  object-position:center 30%;
+}
+.ceo-portrait-fallback{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(60% 60% at 50% 30%, rgba(255,138,51,.4), transparent 60%),
+    linear-gradient(135deg, #2a0e00, #000);
+  display:flex;align-items:flex-end;justify-content:center;
+  padding:48px;
+  font-size:80px;font-weight:700;color:rgba(255,255,255,.18);
+  letter-spacing:-0.04em;
+}
+@media(max-width:840px){
+  .ceo-hero-inner{grid-template-columns:1fr;gap:48px}
+  .ceo-portrait{max-width:480px;margin:0 auto}
+}
+
+/* ===== MESSAGE BODY ===== */
+.message{
+  padding:160px 22px;background:var(--bg-light);
+}
+.message-inner{max-width:780px;margin:0 auto}
+.message h2{margin-bottom:48px;font-size:clamp(28px,3.6vw,40px);font-weight:700;letter-spacing:-0.02em;line-height:1.2}
+.message p{
+  font-size:19px;line-height:1.8;
+  color:var(--ink);margin-bottom:28px;
+  letter-spacing:-0.015em;
+}
+.message p.lead{
+  font-size:24px;font-weight:700;line-height:1.5;letter-spacing:-0.02em;
+  margin-bottom:48px;
+}
+.message .signature{
+  margin-top:64px;padding-top:48px;
+  font-size:15px;color:var(--ink-mute);
+}
+.message .signature b{color:var(--ink);font-weight:700;font-size:18px;display:block;margin-top:8px}
+
+/* ===== PROFILE ===== */
+.profile{padding:160px 22px;background:var(--bg-soft)}
+.profile-inner{max-width:880px;margin:0 auto}
+.profile h2{margin-bottom:64px;text-align:center}
+.profile-table{display:flex;flex-direction:column}
+.profile-row{
+  display:grid;grid-template-columns:200px 1fr;gap:32px;
+  padding:28px 4px;font-size:17px;
+}
+.profile-row dt{color:var(--ink-mute);font-weight:400}
+.profile-row dd{color:var(--ink);font-weight:400;line-height:1.5}
+@media(max-width:560px){.profile-row{grid-template-columns:1fr;gap:6px;padding:20px 4px}}
+
+/* ===== VALUES ===== */
+.values{padding:200px 22px;background:var(--bg-dark);color:#fff;text-align:center}
+.values-inner{max-width:var(--max);margin:0 auto}
+.values .eyebrow{color:#ff7a33}
+.values h2{margin:0 auto 96px;max-width:18em;color:#fff}
+.values-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:80px;
+  text-align:left;
+}
+.value-item h4{
+  font-size:24px;font-weight:700;letter-spacing:-0.02em;line-height:1.2;
+  margin-bottom:16px;color:#fff;
+}
+.value-item p{
+  font-size:16px;line-height:1.6;color:var(--ink-mute-dark);font-weight:400;
+}
+@media(max-width:840px){.values-grid{grid-template-columns:1fr;gap:56px}}
+
+/* ===== CTA ===== */
+.cta{padding:240px 22px;background:var(--bg-light);text-align:center}
+.cta h2{max-width:18em;margin:0 auto 24px}
+.cta .lede{max-width:30em;margin:0 auto 40px}
+.cta-actions{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+</style>
+</head>
+<body>
+
+<!-- ============================== NAV ============================== -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="fushime_corporate.html" class="brand">FUSHI<b>ME</b></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="fushime_corporate.html#koifes">事業</a>
+      <a href="fushime_ceo.html" class="active">代表</a>
+      <a href="fushime_news.html">お知らせ</a>
+      <a href="fushime_corporate.html#company">会社情報</a>
+      <a href="fushime_corporate.html#recruit">採用</a>
+      <a href="fushime_contact.html" class="nav-cta">お問い合わせ</a>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="メニュー"><span></span></button>
+  </div>
+</header>
+
+<!-- ============================== CEO HERO ============================== -->
+<section class="ceo-hero">
+  <div class="ceo-hero-inner">
+    <div class="ceo-hero-text">
+      <p class="eyebrow reveal">CEO Message</p>
+      <h1 class="h-1 reveal reveal-d1">完成した会社に乗るより、<br>作る側にいる。</h1>
+      <p class="lede reveal reveal-d2">
+        代表取締役 山下 克斗
+      </p>
+    </div>
+    <div class="ceo-portrait reveal reveal-d2">
+      <img src="assets/yamashita.jpg" alt="代表取締役 山下 克斗"
+           onerror="this.style.display='none'">
+      <div class="ceo-portrait-fallback">YAMASHITA</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== MESSAGE ============================== -->
+<section class="message">
+  <div class="message-inner">
+    <h2 class="reveal">出会いで、人生の節目を創る。</h2>
+
+    <p class="lead reveal reveal-d1">
+      日本は、恋愛ができない国になった。<br>
+      そう感じた瞬間から、私たちの挑戦は始まっています。
+    </p>
+
+    <p class="reveal">
+      出生数は最低を更新し続け、結婚は年々遠ざかっている。<br>
+      でも、本当に問題なのは「結婚」の話ではないと思っています。<br>
+      その入り口にあるはずの「出会い」が、機能しなくなった。<br>
+      もっと言えば、出会う前段階の「自分への自信」が、足りていない。
+    </p>
+
+    <p class="reveal">
+      だから私たちは、出会いの場をつくるだけでは終わらせません。<br>
+      恋フェスJAPANという体験型婚活イベントを起点に、<br>
+      その隣に美意識・challengymという「自信を技術で育てる場」を置き、<br>
+      さらにその下に、すべての接客と恋愛の記録を統合するカルテシステムを敷く。
+    </p>
+
+    <p class="reveal">
+      出会い × 美容 × データ。<br>
+      この3層が一人の人生を支える時、<br>
+      恋愛は再び、当たり前のものになると信じています。
+    </p>
+
+    <p class="reveal">
+      徳島から、全国へ。<br>
+      地方の小さな会社が、出会いを起点に人生の節目を支える仕組みを完成させた先に、<br>
+      日本全体への現実的な答えがあると考えています。
+    </p>
+
+    <p class="reveal">
+      完成した会社に乗ることは、誰にでもできる。<br>
+      私たちは、作る側にいる。<br>
+      この挑戦に共感してくれる方と、一緒にやっていきたいと思っています。
+    </p>
+
+    <div class="signature reveal">
+      株式会社FUSHIME 代表取締役<br>
+      <b>山下 克斗</b>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== PROFILE ============================== -->
+<section class="profile">
+  <div class="profile-inner">
+    <p class="eyebrow center reveal">Profile</p>
+    <h2 class="h-2 reveal reveal-d1">代表プロフィール</h2>
+    <dl class="profile-table reveal reveal-d2">
+      <div class="profile-row"><dt>氏名</dt><dd>山下 克斗（やました かつと）</dd></div>
+      <div class="profile-row"><dt>役職</dt><dd>株式会社FUSHIME 代表取締役</dd></div>
+      <div class="profile-row"><dt>創業</dt><dd>2020年4月（株式会社FUSHIME）</dd></div>
+      <div class="profile-row"><dt>主な役割</dt><dd>
+        恋フェスJAPAN 主宰<br>
+        美意識・challengym 経営<br>
+        サロンカルテ・FUSHIME Beauty 開発統括<br>
+        MIRAIZ アプリ プロデューサー
+      </dd></div>
+      <div class="profile-row"><dt>ミッション</dt><dd>出会いで、人生の節目を創る。</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ============================== VALUES ============================== -->
+<section class="values">
+  <div class="values-inner">
+    <p class="eyebrow reveal">Our Values</p>
+    <h2 class="h-1 reveal reveal-d1">大事にしている、3つのこと。</h2>
+    <div class="values-grid">
+      <div class="value-item reveal reveal-d1">
+        <h4>1 ／ 視座は、高く。</h4>
+        <p>小さな改善ではなく、10倍の目標から逆算する。徳島の小さな現場で、世界基準の仕組みをつくる。</p>
+      </div>
+      <div class="value-item reveal reveal-d2">
+        <h4>2 ／ データで、人を理解する。</h4>
+        <p>感覚や気合ではなく、事実で接客する。一人の人生を、チームで・記録で・継続的に支える。</p>
+      </div>
+      <div class="value-item reveal reveal-d3">
+        <h4>3 ／ 完成形に乗らない。</h4>
+        <p>整った組織より、未完の組織。挑戦の途中にいる人と、組織図そのものをつくる仕事をする。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== CTA ============================== -->
+<section class="cta">
+  <p class="eyebrow reveal">Join Us</p>
+  <h2 class="h-1 reveal reveal-d1">この挑戦に、<br>名前を残したい人へ。</h2>
+  <p class="lede reveal reveal-d2">
+    完成した会社に乗るより、作る側にいる。<br>
+    そう思える方からのご連絡をお待ちしています。
+  </p>
+  <div class="cta-actions reveal reveal-d3">
+    <a href="fushime_contact.html" class="btn btn-primary">代表に直接連絡する</a>
+    <a href="fushime_corporate.html#recruit" class="btn btn-ghost">採用情報を見る</a>
+  </div>
+</section>
+
+<!-- ============================== FOOTER ============================== -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="fushime_corporate.html" class="brand">FUSHI<b>ME</b></a>
+      <p>株式会社FUSHIME<br>徳島県徳島市<br>© 2026 FUSHIME, Inc.</p>
+    </div>
+    <div>
+      <h5>事業</h5>
+      <ul>
+        <li><a href="fushime_corporate.html#koifes">恋フェスJAPAN</a></li>
+        <li><a href="fushime_corporate.html#beauty">美意識 ／ challengym</a></li>
+        <li><a href="fushime_corporate.html#data">サロンカルテ</a></li>
+        <li><a href="fushime_corporate.html#data">FUSHIME Beauty</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>会社</h5>
+      <ul>
+        <li><a href="fushime_ceo.html">代表メッセージ</a></li>
+        <li><a href="fushime_news.html">お知らせ</a></li>
+        <li><a href="fushime_corporate.html#company">会社情報</a></li>
+        <li><a href="fushime_corporate.html#recruit">採用</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Contact</h5>
+      <ul>
+        <li><a href="fushime_contact.html">お問い合わせフォーム</a></li>
+        <li><a href="mailto:contact@fushime.co.jp">contact@fushime.co.jp</a></li>
+      </ul>
+      <h5 style="margin-top:28px">Follow</h5>
+      <div class="footer-sns">
+        <a href="https://www.youtube.com/@koiFes_Japan_tokushima" target="_blank" rel="noopener" aria-label="YouTube">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg>
+        </a>
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+        </a>
+        <a href="https://www.tiktok.com/" target="_blank" rel="noopener" aria-label="TikTok">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 3c.3 2.2 1.7 3.8 4 4v3c-1.5 0-2.9-.4-4-1v6.5a5.5 5.5 0 1 1-5.5-5.5v3a2.5 2.5 0 1 0 2.5 2.5V3z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 FUSHIME, Inc. All rights reserved.</span>
+    <span class="footer-legal">
+      <a href="#">プライバシー</a>
+      <a href="#">利用規約</a>
+    </span>
+  </div>
+</footer>
+
+<script src="assets/corporate.js"></script>
+</body>
+</html>

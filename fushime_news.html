@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>お知らせ ｜ 株式会社FUSHIME</title>
+<meta name="description" content="株式会社FUSHIMEからの最新のお知らせ・プレスリリース・イベント情報。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/corporate.css">
+<style>
+.page-header{padding:200px 22px 80px}
+
+/* ===== カテゴリーフィルター ===== */
+.filters{
+  max-width:var(--max);margin:0 auto;
+  padding:0 22px 48px;
+  display:flex;gap:8px;justify-content:center;flex-wrap:wrap;
+}
+.filter-chip{
+  font-size:14px;font-weight:400;letter-spacing:-0.01em;
+  padding:8px 20px;border-radius:980px;
+  background:rgba(0,0,0,.04);color:var(--ink);
+  cursor:pointer;transition:all .25s var(--ease);
+}
+.filter-chip:hover{background:rgba(0,0,0,.08)}
+.filter-chip.active{background:var(--ink);color:#fff}
+
+/* ===== ニュース一覧 ===== */
+.news-list{
+  max-width:var(--max);margin:0 auto;
+  padding:0 22px 200px;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:48px;
+}
+@media(max-width:980px){.news-list{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.news-list{grid-template-columns:1fr;gap:40px}}
+
+.news-card{
+  display:flex;flex-direction:column;
+  cursor:pointer;
+  transition:transform .4s var(--ease);
+}
+.news-card:hover{transform:translateY(-4px)}
+.news-thumb{
+  aspect-ratio:16/10;
+  background:var(--bg-soft);
+  border-radius:16px;overflow:hidden;
+  position:relative;
+  margin-bottom:24px;
+}
+.news-thumb::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg, rgba(255,77,0,.0), rgba(255,77,0,.1));
+}
+.news-thumb img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+}
+.news-thumb.koifes{background:radial-gradient(60% 80% at 30% 30%, rgba(255,138,51,.55), transparent 60%), radial-gradient(70% 80% at 75% 70%, rgba(255,77,0,.65), transparent 60%), linear-gradient(140deg, #2a0e00, #000)}
+.news-thumb.beauty{background:linear-gradient(135deg, #f3e9e2, #dcc7b8 60%, #7a5e4d)}
+.news-thumb.data{background:radial-gradient(60% 80% at 50% 30%, rgba(80,160,255,.3), transparent 60%), linear-gradient(180deg, #0b0d12, #000)}
+.news-thumb.event{background:linear-gradient(135deg, #ffb27a, #ff4d00 80%, #1a0a00)}
+.news-thumb.company{background:linear-gradient(160deg, #f5f5f7, #d2d2d7)}
+.news-thumb-glyph{
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:clamp(24px, 4vw, 48px);font-weight:700;letter-spacing:-0.02em;
+  color:rgba(255,255,255,.85);text-align:center;padding:24px;
+}
+.news-thumb.beauty .news-thumb-glyph,
+.news-thumb.company .news-thumb-glyph{color:rgba(20,15,10,.85)}
+
+.news-meta{
+  display:flex;align-items:center;gap:12px;
+  font-size:13px;color:var(--ink-mute);font-weight:400;
+  margin-bottom:12px;
+}
+.news-cat{
+  font-size:12px;font-weight:700;letter-spacing:-0.005em;
+  color:var(--accent);
+  padding:4px 10px;border-radius:980px;background:rgba(255,77,0,.08);
+}
+.news-card h3{
+  font-size:21px;font-weight:700;letter-spacing:-0.02em;line-height:1.35;
+  color:var(--ink);margin-bottom:10px;
+}
+.news-card p{
+  font-size:15px;line-height:1.6;color:var(--ink-mute);font-weight:400;
+}
+
+/* ===== ニュースレター CTA ===== */
+.newsletter{
+  background:var(--bg-soft);
+  padding:160px 22px;text-align:center;
+}
+.newsletter-inner{max-width:680px;margin:0 auto}
+.newsletter h2{margin-bottom:24px}
+.newsletter .lede{margin-bottom:40px}
+.newsletter-form{
+  display:flex;gap:12px;justify-content:center;flex-wrap:wrap;
+}
+.newsletter-form input{
+  flex:1;min-width:240px;max-width:380px;
+  padding:14px 22px;border-radius:980px;
+  background:#fff;
+  font-family:inherit;font-size:15px;font-weight:400;letter-spacing:-0.01em;
+  color:var(--ink);
+  outline:none;
+  transition:box-shadow .25s var(--ease);
+}
+.newsletter-form input:focus{box-shadow:0 0 0 2px var(--ink)}
+.newsletter-form button{
+  padding:14px 28px;border-radius:980px;
+  background:var(--ink);color:#fff;
+  font-size:15px;font-weight:400;letter-spacing:-0.01em;
+  transition:background .2s var(--ease);
+}
+.newsletter-form button:hover{background:var(--accent)}
+</style>
+</head>
+<body>
+
+<!-- ============================== NAV ============================== -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="fushime_corporate.html" class="brand">FUSHI<b>ME</b></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="fushime_corporate.html#koifes">事業</a>
+      <a href="fushime_ceo.html">代表</a>
+      <a href="fushime_news.html" class="active">お知らせ</a>
+      <a href="fushime_corporate.html#company">会社情報</a>
+      <a href="fushime_corporate.html#recruit">採用</a>
+      <a href="fushime_contact.html" class="nav-cta">お問い合わせ</a>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="メニュー"><span></span></button>
+  </div>
+</header>
+
+<!-- ============================== PAGE HEADER ============================== -->
+<section class="page-header">
+  <p class="eyebrow reveal">News</p>
+  <h1 class="h-1 reveal reveal-d1">お知らせ</h1>
+  <p class="lede reveal reveal-d2">
+    最新のイベント情報、プレスリリース、<br>
+    事業に関するお知らせをお届けします。
+  </p>
+</section>
+
+<!-- ============================== FILTERS ============================== -->
+<div class="filters reveal">
+  <button class="filter-chip active" data-filter="all">すべて</button>
+  <button class="filter-chip" data-filter="event">イベント</button>
+  <button class="filter-chip" data-filter="koifes">恋フェス</button>
+  <button class="filter-chip" data-filter="beauty">美容</button>
+  <button class="filter-chip" data-filter="data">プロダクト</button>
+  <button class="filter-chip" data-filter="company">会社情報</button>
+</div>
+
+<!-- ============================== NEWS LIST ============================== -->
+<section class="news-list" id="newsList">
+
+  <article class="news-card reveal" data-cat="event koifes">
+    <div class="news-thumb event"><div class="news-thumb-glyph">恋フェス Vol.5</div></div>
+    <div class="news-meta">
+      <time>2026.05.06</time>
+      <span class="news-cat">イベント</span>
+    </div>
+    <h3>恋フェスJAPAN Vol.5 開催決定（ゆめタウン徳島・300名規模）</h3>
+    <p>2026年6月、ゆめタウン徳島にて「恋フェスJAPAN Vol.5」を開催。2部制300名規模、参加費6,000円。新コンテンツ「12タイプ恋愛診断」も初お披露目。</p>
+  </article>
+
+  <article class="news-card reveal" data-cat="koifes">
+    <div class="news-thumb koifes"><div class="news-thumb-glyph">12タイプ恋愛診断</div></div>
+    <div class="news-meta">
+      <time>2026.05.04</time>
+      <span class="news-cat">恋フェス</span>
+    </div>
+    <h3>12タイプ恋愛診断「12恋神」リリース予定</h3>
+    <p>愛着スタイル × 恋愛動機の12分類で、自分の恋愛偏差値が見える新診断。あつ森風の3Dマスコットで結果を表示。Vol.5前リリース予定。</p>
+  </article>
+
+  <article class="news-card reveal" data-cat="data">
+    <div class="news-thumb data"><div class="news-thumb-glyph">サロンカルテ稼働</div></div>
+    <div class="news-meta">
+      <time>2026.05.02</time>
+      <span class="news-cat">プロダクト</span>
+    </div>
+    <h3>サロンカルテ管理システム公開</h3>
+    <p>美意識・YUBIBI 全店舗で本格稼働開始。カウンセリングUIをApple風に刷新し、全スタッフがリアルタイムで顧客カルテを共有可能に。</p>
+  </article>
+
+  <article class="news-card reveal" data-cat="koifes">
+    <div class="news-thumb koifes"><div class="news-thumb-glyph">創業応援加盟店<br>募集</div></div>
+    <div class="news-meta">
+      <time>2026.04.29</time>
+      <span class="news-cat">恋フェス</span>
+    </div>
+    <h3>創業応援加盟店プログラム 8枠で募集開始</h3>
+    <p>恋フェスエコシステムに参画いただける、徳島県内の店舗・サービスを8枠限定で募集。送客モデルを軸に、エグゼクティブ会員審査フローも順次運用開始。</p>
+  </article>
+
+  <article class="news-card reveal" data-cat="data">
+    <div class="news-thumb data"><div class="news-thumb-glyph">MIRAIZ App</div></div>
+    <div class="news-meta">
+      <time>2026.04.27</time>
+      <span class="news-cat">プロダクト</span>
+    </div>
+    <h3>マッチングアプリ「MIRAIZ」開発を本格始動</h3>
+    <p>恋フェスから派生したマッチングアプリ「MIRAIZ」（旧称KOIFES）の開発を本格始動。Bubble.io＋Stripe構成、月額1,980円。20歳以上限定。</p>
+  </article>
+
+  <article class="news-card reveal" data-cat="company">
+    <div class="news-thumb company"><div class="news-thumb-glyph">エコシステム<br>戦略確定</div></div>
+    <div class="news-meta">
+      <time>2026.04.27</time>
+      <span class="news-cat">会社情報</span>
+    </div>
+    <h3>「恋フェスエコシステム」戦略を確定</h3>
+    <p>3事業並列の経営から、恋フェスを中核とするエコシステム経営へ移行。徳島から全国へ、地方発のパッケージ展開を加速します。</p>
+  </article>
+
+</section>
+
+<!-- ============================== NEWSLETTER ============================== -->
+<section class="newsletter">
+  <div class="newsletter-inner">
+    <p class="eyebrow reveal">Newsletter</p>
+    <h2 class="h-2 reveal reveal-d1">最新情報を、メールで。</h2>
+    <p class="lede reveal reveal-d2">
+      恋フェスやイベント開催情報、<br>
+      事業の最新動向をメールでお届けします。
+    </p>
+    <form class="newsletter-form reveal reveal-d3"
+          onsubmit="event.preventDefault();this.querySelector('button').textContent='登録ありがとうございます';">
+      <input type="email" placeholder="email@example.com" required>
+      <button type="submit">登録する</button>
+    </form>
+  </div>
+</section>
+
+<!-- ============================== FOOTER ============================== -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="fushime_corporate.html" class="brand">FUSHI<b>ME</b></a>
+      <p>株式会社FUSHIME<br>徳島県徳島市<br>© 2026 FUSHIME, Inc.</p>
+    </div>
+    <div>
+      <h5>事業</h5>
+      <ul>
+        <li><a href="fushime_corporate.html#koifes">恋フェスJAPAN</a></li>
+        <li><a href="fushime_corporate.html#beauty">美意識 ／ challengym</a></li>
+        <li><a href="fushime_corporate.html#data">サロンカルテ</a></li>
+        <li><a href="fushime_corporate.html#data">FUSHIME Beauty</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>会社</h5>
+      <ul>
+        <li><a href="fushime_ceo.html">代表メッセージ</a></li>
+        <li><a href="fushime_news.html">お知らせ</a></li>
+        <li><a href="fushime_corporate.html#company">会社情報</a></li>
+        <li><a href="fushime_corporate.html#recruit">採用</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Contact</h5>
+      <ul>
+        <li><a href="fushime_contact.html">お問い合わせフォーム</a></li>
+        <li><a href="mailto:contact@fushime.co.jp">contact@fushime.co.jp</a></li>
+      </ul>
+      <h5 style="margin-top:28px">Follow</h5>
+      <div class="footer-sns">
+        <a href="https://www.youtube.com/@koiFes_Japan_tokushima" target="_blank" rel="noopener" aria-label="YouTube">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg>
+        </a>
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+        </a>
+        <a href="https://www.tiktok.com/" target="_blank" rel="noopener" aria-label="TikTok">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 3c.3 2.2 1.7 3.8 4 4v3c-1.5 0-2.9-.4-4-1v6.5a5.5 5.5 0 1 1-5.5-5.5v3a2.5 2.5 0 1 0 2.5 2.5V3z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 FUSHIME, Inc. All rights reserved.</span>
+    <span class="footer-legal">
+      <a href="#">プライバシー</a>
+      <a href="#">利用規約</a>
+    </span>
+  </div>
+</footer>
+
+<script src="assets/corporate.js"></script>
+<script>
+/* ===== カテゴリーフィルター ===== */
+const chips = document.querySelectorAll('.filter-chip');
+const cards = document.querySelectorAll('.news-card');
+chips.forEach(chip => {
+  chip.addEventListener('click', () => {
+    chips.forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    const filter = chip.dataset.filter;
+    cards.forEach(card => {
+      const cats = card.dataset.cat || '';
+      const show = filter === 'all' || cats.includes(filter);
+      card.style.display = show ? '' : 'none';
+    });
+  });
+});
+</script>
+</body>
+</html>
